@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090d18">
+    <meta name="description" content="تجربة ويب للكاميرا والشاشات الافتراضية في نظارة هاتف VR.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>فضاء — واقع مختلط للهاتف</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="فضاء، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">ف</span>
+          <span>
+            <strong>فَضاء</strong>
+            <small>واقعك، على طريقتك</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="connection"><i></i> معالجة الكاميرا محلياً</span>
+          <button class="icon-button" id="help-button" type="button" aria-label="معلومات التوافق">؟</button>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="مساحة الواقع المختلط">
+        <div class="scene" id="scene">
+          <div class="environment" id="environment">
+            <div class="ambient ambient-one"></div>
+            <div class="ambient ambient-two"></div>
+            <div class="environment-copy">
+              <span class="eyebrow">مساحة افتراضية</span>
+              <h1>افتح نافذتك<br>على العالم.</h1>
+              <p>شغّل الكاميرا لمزج محيطك الحقيقي مع شاشاتك.</p>
+            </div>
+          </div>
+          <div class="camera-layer" id="camera-layer" aria-hidden="true"></div>
+          <div class="eye-container" id="eye-container"></div>
+          <div class="scene-hud">
+            <span class="live-indicator" id="camera-status"><i></i> الكاميرا متوقفة</span>
+            <span class="mode-indicator" id="mode-status">عرض عادي</span>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <section class="control-panel" aria-label="عناصر التحكم">
+          <div class="control-group primary-controls">
+            <button class="control-button camera-button" id="camera-button" type="button">
+              <span class="button-icon" aria-hidden="true">◉</span>
+              <span id="camera-button-label">تشغيل الكاميرا</span>
+            </button>
+            <button class="control-button" id="add-window-button" type="button">
+              <span class="button-icon" aria-hidden="true">＋</span>
+              إضافة نافذة
+            </button>
+            <button class="control-button" id="stereo-button" type="button" aria-pressed="false">
+              <span class="button-icon" aria-hidden="true">◫</span>
+              عرض العينين
+            </button>
+            <button class="control-button" id="fullscreen-button" type="button">
+              <span class="button-icon" aria-hidden="true">⛶</span>
+              ملء الشاشة
+            </button>
+          </div>
+          <div class="control-group display-controls">
+            <button class="text-button" id="environment-button" type="button">إخفاء الكاميرا</button>
+            <label class="opacity-control" for="opacity-slider">
+              <span>شفافية النوافذ</span>
+              <input id="opacity-slider" type="range" min="35" max="100" value="88">
+              <output id="opacity-value" for="opacity-slider">88%</output>
+            </label>
+            <span class="window-count" id="window-count">نافذتان</span>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer-note">
+        <span>حرّك النوافذ من شريط العنوان، وغيّر حجمها من الزاوية.</span>
+        <span class="privacy-note">بث الكاميرا يبقى على جهازك ولا يُرفع إلى خادم.</span>
+      </footer>
+    </main>
+
+    <dialog class="help-dialog" id="help-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="إغلاق">×</button>
+        <span class="eyebrow">قبل أن تبدأ</span>
+        <h2>تجربة ويب، وليست بديلاً عن تطبيق أصلي</h2>
+        <p>اسمح باستخدام الكاميرا الخلفية عند الطلب. المتصفح يتطلب اتصالاً آمناً (HTTPS) وإذن المستخدم؛ لا تُرسل هذه الصفحة الفيديو إلى أي مكان.</p>
+        <p>على iPhone، لا يدعم Safari حالياً وضع WebXR الغامر. وضع «عرض العينين» يعرض مشهدين جنباً إلى جنب لتجربته مع نظارة الهاتف، لكنه لا يوفّر تتبعاً مكانياً أو عمقاً مجسماً حقيقياً.</p>
+        <p>لأفضل نتيجة: استخدم الهاتف أفقياً، واضبط سطوع الشاشة، وأزل النظارة قبل المشي. لا تستخدمها أثناء الحركة.</p>
+        <button class="dialog-action" type="submit">فهمت</button>
+      </form>
+    </dialog>
+  </body>
+</html>
