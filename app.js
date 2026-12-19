@@ -36,6 +36,16 @@ let nextWindowId = 3;
 
 const mediapipeVersion = "0.10.22";
 const handModelUrl = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const mediapipeSources = [
+  {
+    bundle: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/vision_bundle.mjs`,
+    wasm: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/wasm`,
+  },
+  {
+    bundle: `https://unpkg.com/@mediapipe/tasks-vision@${mediapipeVersion}/vision_bundle.mjs`,
+    wasm: `https://unpkg.com/@mediapipe/tasks-vision@${mediapipeVersion}/wasm`,
+  },
+];
 const maxWebWindows = 3;
 
 const windows = [
@@ -428,13 +438,9 @@ function scheduleHandDetection() {
   handFrameRequest = window.requestAnimationFrame(scheduleHandDetection);
 }
 
-async function createHandLandmarker() {
-  const { FilesetResolver, HandLandmarker } = await import(
-    `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}`
-  );
-  const vision = await FilesetResolver.forVisionTasks(
-    `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/wasm`,
-  );
+async function createHandLandmarkerFromSource(source) {
+  const { FilesetResolver, HandLandmarker } = await import(source.bundle);
+  const vision = await FilesetResolver.forVisionTasks(source.wasm);
   const modelOptions = {
     baseOptions: { modelAssetPath: handModelUrl, delegate: "GPU" },
     runningMode: "VIDEO",
@@ -446,6 +452,18 @@ async function createHandLandmarker() {
     modelOptions.baseOptions.delegate = "CPU";
     return HandLandmarker.createFromOptions(vision, modelOptions);
   }
+}
+
+async function createHandLandmarker() {
+  let lastError;
+  for (const source of mediapipeSources) {
+    try {
+      return await createHandLandmarkerFromSource(source);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new Error(`تعذر تنزيل مكتبة أو نموذج تتبع اليد من الإنترنت. ${lastError?.message || ""}`);
 }
 
 function stopHandTracking() {
