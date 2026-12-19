@@ -309,16 +309,45 @@ document.querySelector("#fullscreen-button").addEventListener("click", async () 
     return;
   }
 
-  if (!document.documentElement.requestFullscreen) {
-    showToast("ملء الشاشة غير مدعوم في هذا المتصفح. أخفِ شريط المتصفح أو أضف الصفحة إلى الشاشة الرئيسية.");
-    return;
+  if (document.documentElement.requestFullscreen) {
+    try {
+      await document.documentElement.requestFullscreen();
+      return;
+    } catch {
+      // Fall back to an edge-to-edge layout when the browser blocks native fullscreen.
+    }
   }
 
-  try {
-    await document.documentElement.requestFullscreen();
-  } catch {
-    showToast("رفض المتصفح ملء الشاشة. جرّب فتح الصفحة من الشاشة الرئيسية.");
+  setImmersiveMode(true);
+});
+
+function setImmersiveMode(enabled) {
+  document.body.classList.toggle("is-immersive", enabled);
+  if (!enabled) document.body.classList.remove("immersive-controls-hidden");
+  document.querySelector("#fullscreen-button").setAttribute("aria-pressed", String(enabled));
+  document.querySelector("#fullscreen-button-label").textContent = enabled
+    ? "إنهاء ملء الشاشة"
+    : " ملء الشاشة";
+  document.querySelector("#immersive-controls-button").textContent = "إخفاء الأدوات";
+  document.querySelector("#immersive-controls-button").hidden = !enabled;
+  document.querySelector("#immersive-exit-button").hidden = !enabled;
+}
+
+document.addEventListener("fullscreenchange", () => {
+  setImmersiveMode(Boolean(document.fullscreenElement));
+});
+
+document.querySelector("#immersive-exit-button").addEventListener("click", async () => {
+  if (document.fullscreenElement) {
+    await document.exitFullscreen();
+  } else {
+    setImmersiveMode(false);
   }
+});
+
+document.querySelector("#immersive-controls-button").addEventListener("click", (event) => {
+  const hidden = document.body.classList.toggle("immersive-controls-hidden");
+  event.currentTarget.textContent = hidden ? "إظهار الأدوات" : "إخفاء الأدوات";
 });
 
 document.querySelector("#help-button").addEventListener("click", () => {

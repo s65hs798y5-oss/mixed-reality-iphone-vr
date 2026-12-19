@@ -4,6 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#090d18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="فضاء">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="description" content="تجربة ويب للكاميرا والشاشات الافتراضية في نظارة هاتف VR.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>فضاء — واقع مختلط للهاتف</title>
@@ -43,6 +47,10 @@
             <span class="live-indicator" id="camera-status"><i></i> الكاميرا متوقفة</span>
             <span class="mode-indicator" id="mode-status">عرض عادي</span>
           </div>
+          <div class="immersive-actions">
+            <button class="immersive-action" id="immersive-controls-button" type="button" hidden>إخفاء الأدوات</button>
+            <button class="immersive-action" id="immersive-exit-button" type="button" hidden>إنهاء ملء الشاشة</button>
+          </div>
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
 
@@ -62,7 +70,7 @@
             </button>
             <button class="control-button" id="fullscreen-button" type="button">
               <span class="button-icon" aria-hidden="true">⛶</span>
-              ملء الشاشة
+              <span id="fullscreen-button-label">ملء الشاشة</span>
             </button>
           </div>
           <div class="control-group display-controls">
@@ -90,6 +98,7 @@
         <h2>تجربة ويب، وليست بديلاً عن تطبيق أصلي</h2>
         <p>اسمح باستخدام الكاميرا الخلفية عند الطلب. المتصفح يتطلب اتصالاً آمناً (HTTPS) وإذن المستخدم؛ لا تُرسل هذه الصفحة الفيديو إلى أي مكان.</p>
         <p>على iPhone، لا يدعم Safari حالياً وضع WebXR الغامر. وضع «عرض العينين» يعرض مشهدين جنباً إلى جنب لتجربته مع نظارة الهاتف، لكنه لا يوفّر تتبعاً مكانياً أو عمقاً مجسماً حقيقياً.</p>
+        <p>زر ملء الشاشة يوسّع المشهد إلى كامل مساحة الصفحة. لإخفاء شريط Safari أيضاً، أضف الصفحة إلى الشاشة الرئيسية وافتحها من أيقونتها.</p>
         <p>لأفضل نتيجة: استخدم الهاتف أفقياً، واضبط سطوع الشاشة، وأزل النظارة قبل المشي. لا تستخدمها أثناء الحركة.</p>
         <button class="dialog-action" type="submit">فهمت</button>
       </form>

@@ -672,6 +672,79 @@ button {
   cursor: pointer;
 }
 
+.immersive-actions {
+  position: absolute;
+  z-index: 9;
+  inset: 56px 14px auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.immersive-action {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid rgba(232, 238, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(7, 11, 19, 0.66);
+  color: #eef0fa;
+  font-size: 10px;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.is-immersive {
+  overflow: hidden;
+}
+
+.is-immersive .app {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: #090d18;
+}
+
+.is-immersive .topbar,
+.is-immersive .footer-note {
+  display: none;
+}
+
+.is-immersive .workspace {
+  position: relative;
+  min-height: 0;
+  gap: 0;
+}
+
+.is-immersive .scene {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.is-immersive .control-panel {
+  position: absolute;
+  z-index: 10;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(8px, env(safe-area-inset-left));
+  min-height: 0;
+  background: rgba(18, 24, 38, 0.88);
+  backdrop-filter: blur(16px);
+}
+
+.is-immersive.immersive-controls-hidden .control-panel {
+  display: none;
+}
+
+.is-immersive .immersive-action[hidden] {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .app {
     padding-inline: 18px;
@@ -806,6 +879,15 @@ button {
     align-items: stretch;
     flex-direction: column;
     justify-content: center;
+  }
+
+  .is-immersive .control-panel {
+    width: auto;
+  }
+
+  .is-immersive .control-group {
+    align-items: center;
+    flex-direction: row;
   }
 
   .control-group {
