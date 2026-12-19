@@ -9,7 +9,6 @@ const modeStatus = document.querySelector("#mode-status");
 const stereoButton = document.querySelector("#stereo-button");
 const handControlButton = document.querySelector("#hand-control-button");
 const handControlLabel = document.querySelector("#hand-control-label");
-const trackingVideo = document.querySelector("#tracking-video");
 const environmentButton = document.querySelector("#environment-button");
 const opacitySlider = document.querySelector("#opacity-slider");
 const opacityValue = document.querySelector("#opacity-value");
@@ -21,6 +20,7 @@ const browseForm = document.querySelector("#browse-form");
 const browseQuery = document.querySelector("#browse-query");
 const searchProvider = document.querySelector("#search-provider");
 let cameraStream = null;
+let trackingVideo = null;
 let stereoEnabled = false;
 let cameraVisible = true;
 let handLandmarker = null;
@@ -37,6 +37,10 @@ let nextWindowId = 3;
 const mediapipeVersion = "0.10.22";
 const handModelUrl = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
 const mediapipeSources = [
+  {
+    bundle: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}`,
+    wasm: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/wasm`,
+  },
   {
     bundle: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/vision_bundle.mjs`,
     wasm: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${mediapipeVersion}/wasm`,
@@ -77,11 +81,11 @@ const windows = [
   },
 ];
 
-function showToast(message) {
+function showToast(message, duration = 5400) {
   toast.textContent = message;
   toast.classList.add("is-visible");
   window.clearTimeout(toastTimeout);
-  toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), 5400);
+  toastTimeout = window.setTimeout(() => toast.classList.remove("is-visible"), duration);
 }
 
 function windowMarkup(item) {
@@ -324,7 +328,7 @@ function updateHandCursors(point, pinching) {
 
 function mapHandPointToScene(point) {
   const eye = eyeContainer.firstElementChild;
-  if (!eye || !trackingVideo.videoWidth || !trackingVideo.videoHeight) return null;
+  if (!eye || !trackingVideo?.videoWidth || !trackingVideo.videoHeight) return null;
 
   const bounds = eye.getBoundingClientRect();
   const scale = Math.max(bounds.width / trackingVideo.videoWidth, bounds.height / trackingVideo.videoHeight);
@@ -473,8 +477,7 @@ function stopHandTracking() {
   handPinching = false;
   pinchTarget = null;
   smoothedHandPoint = null;
-  trackingVideo.pause();
-  trackingVideo.srcObject = null;
+  trackingVideo = null;
   handLandmarker?.close();
   handLandmarker = null;
   updateHandCursors(null, false);
@@ -496,7 +499,10 @@ function bindCameraVideos() {
 
 function renderCamera() {
   cameraLayer.replaceChildren();
-  if (!cameraStream) return;
+  if (!cameraStream) {
+    trackingVideo = null;
+    return;
+  }
 
   const videoCount = stereoEnabled ? 2 : 1;
   for (let index = 0; index < videoCount; index += 1) {
@@ -512,6 +518,7 @@ function renderCamera() {
     cameraLayer.append(video);
   }
   bindCameraVideos();
+  if (handTrackingEnabled) trackingVideo = cameraLayer.querySelector("video");
 }
 
 function updateCameraControls() {
@@ -592,7 +599,8 @@ handControlButton.addEventListener("click", async () => {
     }
     handLandmarker = await createHandLandmarker();
     if (!cameraStream) throw new Error("انقطع اتصال الكاميرا.");
-    trackingVideo.srcObject = cameraStream;
+    trackingVideo = cameraLayer.querySelector("video");
+    if (!trackingVideo) throw new Error("لم يتم العثور على معاينة الكاميرا.");
     await trackingVideo.play();
     handTrackingEnabled = true;
     handControlButton.classList.add("is-active");
@@ -606,7 +614,7 @@ handControlButton.addEventListener("click", async () => {
     handLandmarker = null;
     handStatus.classList.remove("is-active");
     handStatus.textContent = "تعذر تشغيل تتبع اليد";
-    showToast(`تعذر تشغيل تتبع اليد. تحقق من اتصال الإنترنت وإذن الكاميرا. ${error.message || ""}`);
+    showToast(`تعذر تشغيل تتبع اليد. تحقق من اتصال الإنترنت وإذن الكاميرا. ${error.message || ""}`, 12000);
   } finally {
     handControlButton.disabled = false;
   }
