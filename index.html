@@ -45,6 +45,7 @@
           <div class="eye-container" id="eye-container"></div>
           <div class="scene-hud">
             <span class="live-indicator" id="camera-status"><i></i> الكاميرا متوقفة</span>
+            <span class="hand-indicator" id="hand-status">اليد: متوقفة</span>
             <span class="mode-indicator" id="mode-status">عرض عادي</span>
           </div>
           <div class="immersive-actions">
@@ -63,6 +64,14 @@
             <button class="control-button" id="add-window-button" type="button">
               <span class="button-icon" aria-hidden="true">＋</span>
               إضافة نافذة
+            </button>
+            <button class="control-button" id="hand-control-button" type="button" aria-pressed="false">
+              <span class="button-icon" aria-hidden="true">✋</span>
+              <span id="hand-control-label">تحكم باليد</span>
+            </button>
+            <button class="control-button" id="browse-button" type="button">
+              <span class="button-icon" aria-hidden="true">⌕</span>
+              تصفح / فيديو
             </button>
             <button class="control-button" id="stereo-button" type="button" aria-pressed="false">
               <span class="button-icon" aria-hidden="true">◫</span>
@@ -83,10 +92,11 @@
             <span class="window-count" id="window-count">نافذتان</span>
           </div>
         </section>
+        <video class="tracking-video" id="tracking-video" autoplay muted playsinline aria-hidden="true"></video>
       </section>
 
       <footer class="footer-note">
-        <span>حرّك النوافذ من شريط العنوان، وغيّر حجمها من الزاوية.</span>
+        <span>باليد: وجّه السبابة واقرص شريط العنوان للتحريك أو الزاوية للتحجيم.</span>
         <span class="privacy-note">بث الكاميرا يبقى على جهازك ولا يُرفع إلى خادم.</span>
       </footer>
     </main>
@@ -98,9 +108,41 @@
         <h2>تجربة ويب، وليست بديلاً عن تطبيق أصلي</h2>
         <p>اسمح باستخدام الكاميرا الخلفية عند الطلب. المتصفح يتطلب اتصالاً آمناً (HTTPS) وإذن المستخدم؛ لا تُرسل هذه الصفحة الفيديو إلى أي مكان.</p>
         <p>على iPhone، لا يدعم Safari حالياً وضع WebXR الغامر. وضع «عرض العينين» يعرض مشهدين جنباً إلى جنب لتجربته مع نظارة الهاتف، لكنه لا يوفّر تتبعاً مكانياً أو عمقاً مجسماً حقيقياً.</p>
+        <p>التحكم باليد يحمّل نموذج تتبع من الإنترنت عند تشغيله؛ تتم معالجة إطارات الكاميرا على الجهاز ولا تُرسل إلى الخادم. يتطلب ذلك اتصالاً بالإنترنت عند أول استخدام.</p>
+        <p>يمكن البحث في الويب أو YouTube أو TikTok وفتح النتائج في Safari، كما يمكن تضمين بعض روابط الفيديو. قد تمنع بعض المنصات التضمين؛ عندها افتح الرابط في Safari.</p>
+        <p>قد يوقف iOS الكاميرا عند الانتقال إلى تبويب Safari آخر؛ أعد تشغيلها عند العودة إلى هذه الصفحة.</p>
+        <p>لتحريك نافذة، وجّه طرف السبابة إلى شريط عنوانها ثم اقرص الإبهام والسبابة واسحب. للتحجيم، اقرص عند زاوية النافذة ثم اسحب وأفلت.</p>
         <p>زر ملء الشاشة يوسّع المشهد إلى كامل مساحة الصفحة. لإخفاء شريط Safari أيضاً، أضف الصفحة إلى الشاشة الرئيسية وافتحها من أيقونتها.</p>
         <p>لأفضل نتيجة: استخدم الهاتف أفقياً، واضبط سطوع الشاشة، وأزل النظارة قبل المشي. لا تستخدمها أثناء الحركة.</p>
         <button class="dialog-action" type="submit">فهمت</button>
+      </form>
+    </dialog>
+
+    <dialog class="help-dialog browse-dialog" id="browse-dialog">
+      <form id="browse-form">
+        <button class="dialog-close" id="browse-close" type="button" aria-label="إغلاق">×</button>
+        <span class="eyebrow">نافذة ويب أو فيديو</span>
+        <h2>ابحث أو الصق رابطاً</h2>
+        <label class="browse-label" for="browse-query">كلمات البحث أو رابط الموقع / الفيديو</label>
+        <input id="browse-query" class="browse-input" type="text" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="مثال: رابط YouTube أو TikTok">
+        <div class="browse-row">
+          <label for="search-provider">البحث في</label>
+          <select id="search-provider">
+            <option value="web">الويب</option>
+            <option value="youtube">YouTube</option>
+            <option value="tiktok">TikTok</option>
+          </select>
+          <button class="dialog-action" type="submit">بحث / فتح</button>
+        </div>
+        <div class="quick-links" aria-label="منصات شائعة">
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+        </div>
+        <p>يتوفر التضمين لـ YouTube وTikTok وبعض الروابط الأخرى. إذا منع الموقع العرض داخل نافذة، استخدم «فتح في Safari» من النافذة.</p>
       </form>
     </dialog>
   </body>

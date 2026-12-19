@@ -256,6 +256,43 @@ button {
   pointer-events: none;
 }
 
+.hand-pointer {
+  position: absolute;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgba(208, 197, 255, 0.95);
+  border-radius: 50%;
+  background: rgba(157, 138, 255, 0.18);
+  box-shadow: 0 0 18px rgba(157, 138, 255, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 100ms ease, background 100ms ease, border-color 100ms ease;
+}
+
+.hand-pointer::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #e8e1ff;
+}
+
+.hand-pointer.is-visible {
+  opacity: 1;
+}
+
+.hand-pointer.is-pinching {
+  border-color: var(--mint);
+  background: rgba(114, 227, 193, 0.25);
+  box-shadow: 0 0 18px rgba(114, 227, 193, 0.7);
+}
+
+.hand-pointer.is-pinching::after {
+  background: var(--mint);
+}
+
 .scene.is-stereo .eye:first-child::after {
   border-right: 0;
 }
@@ -387,6 +424,65 @@ button {
   background: var(--window-accent, #9d8aff);
 }
 
+.web-window {
+  min-width: 220px;
+}
+
+.web-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #080b11;
+}
+
+.web-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: #fff;
+}
+
+.web-open-link {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-top: 1px solid rgba(235, 239, 255, 0.1);
+  color: #bdf6e3;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.web-open-link:hover {
+  background: rgba(114, 227, 193, 0.08);
+}
+
+.web-link-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  overflow: auto;
+  color: #d9deed;
+}
+
+.web-link-card strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+.web-link-card p {
+  margin: 0;
+  color: #aeb9cd;
+  font-size: 11px;
+}
+
 .resize-handle {
   position: absolute;
   z-index: 2;
@@ -417,6 +513,24 @@ button {
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
+}
+
+.hand-indicator {
+  max-width: 46%;
+  overflow: hidden;
+  padding: 7px 10px;
+  border: 1px solid rgba(232, 238, 255, 0.12);
+  border-radius: 30px;
+  background: rgba(7, 11, 19, 0.45);
+  color: #c5baff;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+
+.hand-indicator.is-active {
+  color: #bdf6e3;
 }
 
 .live-indicator,
@@ -555,6 +669,16 @@ button {
   color: #ff94ac;
 }
 
+#hand-control-button.is-active {
+  border-color: rgba(114, 227, 193, 0.32);
+  background: rgba(114, 227, 193, 0.1);
+  color: #bdf6e3;
+}
+
+#hand-control-button.is-active .button-icon {
+  color: var(--mint);
+}
+
 .text-button {
   min-height: 32px;
   border: 0;
@@ -660,6 +784,17 @@ button {
   cursor: not-allowed;
 }
 
+.tracking-video {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .dialog-action {
   width: 100%;
   min-height: 42px;
@@ -670,6 +805,79 @@ button {
   color: #15112b;
   font-weight: 700;
   cursor: pointer;
+}
+
+.browse-dialog h2 {
+  margin-bottom: 12px;
+}
+
+.browse-label,
+.browse-row label {
+  color: #b1bbcf;
+  font-size: 11px;
+}
+
+.browse-input,
+.browse-row select {
+  min-height: 42px;
+  border: 1px solid rgba(207, 215, 241, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f7ff;
+}
+
+.browse-input {
+  width: 100%;
+  margin: 7px 0 11px;
+  padding: 0 12px;
+  direction: ltr;
+  text-align: left;
+}
+
+.browse-input::placeholder {
+  color: #7f8ba1;
+}
+
+.browse-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.browse-row select {
+  min-width: 112px;
+  padding: 0 9px;
+}
+
+.browse-row option {
+  background: #151c2d;
+}
+
+.browse-row .dialog-action {
+  width: auto;
+  min-height: 42px;
+  flex: 1;
+  margin: 0;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.quick-links a {
+  padding: 6px 10px;
+  border: 1px solid rgba(207, 215, 241, 0.13);
+  border-radius: 30px;
+  color: #d8d1ff;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.quick-links a:hover {
+  background: rgba(167, 146, 255, 0.1);
 }
 
 .immersive-actions {
@@ -850,6 +1058,12 @@ button {
 
   .scene-hud {
     inset: 9px 9px auto;
+  }
+
+  .hand-indicator {
+    max-width: 42%;
+    padding: 6px 7px;
+    font-size: 9px;
   }
 }
 
